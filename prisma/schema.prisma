@@ -18,3 +18,9 @@ model Location {
   longitude Float
   latitude  Float
 }
+model Shop {
+  id         Int      @id @default(autoincrement())
+  name       String
+  locationId Int
+  location   Location @relation(fields: [locationId], references: [id], onDelete: Cascade)
+}
